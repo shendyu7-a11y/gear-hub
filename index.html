@@ -143,7 +143,8 @@ button{font:inherit;cursor:pointer}
 .ln .d2{animation-delay:.5s}
 @keyframes fall{0%{transform:translateY(-4px);opacity:1}100%{transform:translateY(8px);opacity:0}}
 #hub:not(.narrow) .mach:not(.sm){width:clamp(225px,16vw,330px)}
-#hub:not(.narrow) #mElem{width:clamp(220px,17vw,400px)}
+#hub:not(.narrow) #mElem{width:clamp(200px,15vw,380px)}
+.mcol{display:flex;flex-direction:column;gap:4px;align-items:flex-start}#hub:not(.narrow) #mConv{width:clamp(180px,13vw,320px)}#hub.narrow .mcol{flex:1 1 0}#hub.narrow .mcol .mach{width:100%}
 .ln .bowl{fill:#163558}.ln .flg{fill:#C0392B;stroke:#8E2A20}
 .ln .vh{stroke:#F2A900;stroke-width:2.2}
 .ln .helix{animation:vhx .45s linear infinite}
@@ -217,6 +218,15 @@ button{font:inherit;cursor:pointer}
 .me .gr{fill:#F2A900;stroke:#B07A00;opacity:.9}.me .gr2{fill:#4F86B0;stroke:#BFE0FF}
 .spinf2{animation:spin 1.2s linear infinite}.spinf3{animation:spin 2s linear infinite}.spinf3.fast{animation-duration:3.1s}
 .me .gA{animation:spin 3.1s linear infinite}.me .gB{animation:spin 2.6s linear infinite reverse}
+
+.cv2 .cbelt{fill:#21406A;stroke:#7FA3C6;stroke-width:1.5}
+.cv2 .cbmv{fill:none;stroke:#C8D6E6;stroke-width:2;stroke-dasharray:6 6;animation:cbm 1s linear infinite}
+@keyframes cbm{to{stroke-dashoffset:-12}}
+.cv2 .cdrum{fill:#2F4C70;stroke:#F2A900;stroke-width:2;animation:spin 1.4s linear infinite}
+.cv2 .cbox>g{animation:cbx 6s linear infinite;opacity:0}.cv2 .cbox path{fill:#F4F7FB;stroke:#7FA3C6}.cv2 .cbox .tie{fill:none;stroke:#F2A900;stroke-width:1.5}.cv2 .cbox text{fill:#0F2A4A;font:700 7px Barlow,Arial}
+@keyframes cbx{0%{transform:translateX(36px);opacity:0}6%{opacity:1}90%{opacity:1}100%{transform:translateX(286px);opacity:0}}
+.cv2 .cleg{stroke:#7FA3C6;stroke-width:2.5;fill:none}
+.cv2 .clab{fill:#C8D6E6;font:600 11px Barlow,Arial}
 .ml text{fill:#C8D6E6;font:600 11px Barlow,Arial}
 .lead{stroke:#7FA3C6;stroke-width:1;fill:none}
 #machines{position:absolute;inset:auto 0 4px 0;display:flex;justify-content:space-between;padding:0 18px;pointer-events:none}
@@ -266,7 +276,7 @@ button{font:inherit;cursor:pointer}
 #chain .lk{stroke:#7FA3C6;stroke-width:4;stroke-dasharray:7 5;fill:none}
 #chain .sp{fill:var(--steel);stroke:#7FA3C6;stroke-width:1}
 #body{max-width:1240px;margin:0 auto;padding:22px max(3vw,16px) 120px;transition:transform .5s cubic-bezier(.6,0,.3,1),opacity .5s}
-@media(min-width:1440px){#body{zoom:1.12}}@media(min-width:1600px){#body{zoom:1.25;max-width:1280px}}@media(min-width:1850px){#body{zoom:1.36;max-width:1300px}}
+#sec{scroll-snap-type:y proximity}#body.fit .sheet{scroll-snap-align:start}#body.fit{max-width:none}#body.fit .sheet{margin-left:auto;margin-right:auto}
 #body.hoist{transition:none}
 /* pulley hoist */
 #hoist{position:fixed;left:50%;z-index:7;pointer-events:none;transform:translateX(-50%);width:60px}
@@ -421,7 +431,55 @@ tr.hl td{background:#FFF4D6;font-weight:700}
 .proc .pr .ps span.out.pta{background:var(--amber);border-color:var(--amber)}
 .proc .ins{grid-column:2;display:flex;gap:8px;flex-wrap:wrap;font-size:14px}
 .proc .ins span{background:#FFF4D6;color:var(--navy);border-radius:4px;padding:2px 8px;font-weight:700}
-@media(max-width:600px){.proc .pr{grid-template-columns:minmax(0,1fr)}.proc .ins{grid-column:1}}
+.eqg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:6px}
+.eq{margin:0;background:#fff;border:1px solid #C9D6E4;border-radius:6px;padding:6px 4px 5px;text-align:center}
+.eqg.a .eq{border-color:#F2C24D;background:#FFFBEF}
+.eq img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;display:block}
+.ecred{font-size:10px;line-height:1.3;color:#6A7F96;margin:8px 0 0}
+.eq figcaption{font-size:12.5px;font-weight:700;color:var(--navy);line-height:1.15;margin-top:3px}
+.eqi{fill:none;stroke:#0F2A4A;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.eqi .eqp{stroke:#4F86B0;stroke-width:4}
+.eqi .esp{animation:spin 2.4s linear infinite}
+.eqi .espin2 circle{transform-box:fill-box;transform-origin:center}
+.eqi .etw{animation:twirl 2.4s linear infinite}
+.eqi .epis{animation:epis 1s ease-in-out infinite alternate}@keyframes epis{to{transform:translateX(7px)}}
+.eqi .escr{animation:escr .8s linear infinite}@keyframes escr{to{transform:translateY(-2px)}}
+.eqi .edrop{animation:fall 1.2s linear infinite}
+.eqi .ewisp{animation:wisp 2s ease-out infinite}
+.eqi .eblade{animation:blink 1s linear infinite}
+.eqi .eflow{stroke:#fff;stroke-width:1.5;stroke-dasharray:3 5;animation:flow2 .8s linear infinite}
+.eqi .etube{stroke-dasharray:4 3;animation:flow2 1s linear infinite}
+/* responsibility arrows */
+.resp{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)!important;column-gap:72px!important}
+.resp .goal{width:min(330px,78vw)!important;margin:auto 0 auto auto!important}
+.resp .goal>svg{width:100%;height:100%}
+.resp .goal b{font-size:22px!important}.resp .goal .lbl{font-size:15px}
+.resp .to{position:relative}
+.resp .to::before{content:"";position:absolute;right:100%;top:50%;width:62px;height:3px;margin-right:4px;background:repeating-linear-gradient(90deg,var(--amber) 0 8px,transparent 8px 13px);background-size:13px 3px;animation:arrl .6s linear infinite}
+.resp .to::after{content:"";position:absolute;right:calc(100% + 64px);top:50%;margin-top:-7px;border:8px solid transparent;border-right:12px solid var(--amber);border-left:0}
+@keyframes arrl{to{background-position:-13px 0}}
+@media(max-width:760px){.resp{grid-template-columns:minmax(0,1fr)!important}.resp .to::before,.resp .to::after{display:none}}
+.proc{position:relative}
+.proc .ps span{position:relative;overflow:hidden}
+.proc .ps span::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--amber);transform:scaleX(0);transform-origin:left}
+.in .proc .ps span{animation:pstep 9s infinite}
+.in .proc .ps span::after{animation:pbar 9s infinite;animation-delay:var(--d,0s)}
+@keyframes pstep{0%,1%{box-shadow:none;transform:none}4%{box-shadow:0 0 0 2px var(--amber),0 0 16px rgba(242,169,0,.55);transform:translateY(-2px)}9%,100%{box-shadow:none;transform:none}}
+@keyframes pbar{0%{transform:scaleX(0)}6%{transform:scaleX(1)}9%,100%{transform:scaleX(1);opacity:0}}
+.in .proc .ps i{animation:pchev 9s infinite;display:inline-block}
+@keyframes pchev{0%,3%{transform:none;opacity:.5}6%{transform:translateX(4px);opacity:1;text-shadow:0 0 8px #F2A900}10%,100%{transform:none;opacity:.5}}
+.in .proc .ins span{animation:pin 9s infinite}
+@keyframes pin{0%{transform:translateY(-6px);opacity:.3}4%{transform:none;opacity:1}100%{opacity:1}}
+.proc .pflow{grid-column:2;height:6px;border-radius:3px;margin-top:-6px;background:repeating-linear-gradient(90deg,#BFE0FF 0 6px,transparent 6px 18px),#163558;background-size:18px 100%,auto;opacity:.8}
+.in .proc .pflow{animation:pfl .6s linear infinite}
+@keyframes pfl{to{background-position:18px 0,0 0}}
+.proc .plink{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.proc .plink path{fill:none;stroke:#F2A900;stroke-width:2.5;stroke-dasharray:7 6;animation:plk .7s linear infinite}
+.proc .plink circle{fill:#F2A900}
+.proc .plink text{fill:#F2A900;font:700 12px Barlow,Arial}
+@keyframes plk{to{stroke-dashoffset:-13}}
+@media(prefers-reduced-motion:reduce){.proc *,.proc *::after{animation:none!important}}
+@media(max-width:600px){.proc .pr{grid-template-columns:minmax(0,1fr)}.proc .ins,.proc .pflow{grid-column:1}}
 .iso{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px}
 .iso b.n{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;color:#fff;font:700 15px/1 "Barlow Condensed",Arial;text-align:center;flex:none}
 .iso .t{flex:1;font:700 21px "Barlow Condensed",Arial}
@@ -576,7 +634,7 @@ tr.hl td{background:#FFF4D6;font-weight:700}
    </g></svg><figcaption><i class="led"></i>Decanter<br>running</figcaption></figure>
   </div>
   <div id="machines">
-   <figure class="mach" id="mElem"><svg viewBox="0 0 340 120" aria-label="Machine elements: gear, pulley, belt, shaft, coupling, bearing, gland packing and mechanical seal, O-ring and oil seal">
+   <div class="mcol"><figure class="mach" id="mElem"><svg viewBox="0 0 340 120" aria-label="Machine elements: gear, pulley, belt, shaft, coupling, bearing, gland packing and mechanical seal, O-ring and oil seal">
  <g class="me">
   <rect x="2" y="44" width="34" height="32" rx="4" class="mbox"/>
   <rect x="36" y="57" width="200" height="6" class="shaft2"/><rect x="36" y="57" width="200" height="6" class="shaftmv"/>
@@ -602,6 +660,15 @@ tr.hl td{background:#FFF4D6;font-weight:700}
  </g>
  <path class="lead" d="M20 88V76M135 42V46M166 80V70M96 92V78"/>
 </svg><figcaption><i class="led"></i>Machine elements · running</figcaption></figure>
+   <figure class="mach" id="mConv"><svg viewBox="22 102 298 74" aria-label="Belt conveyor moving PTA product bags">
+ <g class="cv2">
+  <rect x="30" y="128" width="282" height="26" rx="13" class="cbelt"/>
+  <rect x="30" y="128" width="282" height="26" rx="13" class="cbmv"/>
+  <g transform="translate(43 141)"><g class="cdrum"><circle r="11"/><path d="M-11 0H11M0 -11V11"/></g></g>
+  <g transform="translate(299 141)"><g class="cdrum"><circle r="11"/><path d="M-11 0H11M0 -11V11"/></g></g>
+  <g class="cbox"><g><path d="M1 128V114Q1 110 5 110H19Q23 110 23 114V128Z"/><path d="M6 110Q12 106 18 110" class="tie"/><text x="12" y="123" text-anchor="middle">PTA</text></g><g style="animation-delay:-2s"><path d="M1 128V114Q1 110 5 110H19Q23 110 23 114V128Z"/><path d="M6 110Q12 106 18 110" class="tie"/><text x="12" y="123" text-anchor="middle">PTA</text></g><g style="animation-delay:-4s"><path d="M1 128V114Q1 110 5 110H19Q23 110 23 114V128Z"/><path d="M6 110Q12 106 18 110" class="tie"/><text x="12" y="123" text-anchor="middle">PTA</text></g></g>
+  <path d="M50 154V172M292 154V172" class="cleg"/><path d="M30 172H312" class="cleg"/>
+ </g></svg><figcaption><i class="led"></i>Conveyor · PTA product</figcaption></figure></div>
    <figure class="mach" id="mComp">
     <svg viewBox="0 0 260 175" aria-label="Reciprocating compressor running">
      <g class="ln">
@@ -764,11 +831,13 @@ tr.hl td{background:#FFF4D6;font-weight:700}
    <div class="pr">
     <div class="pn"><b>CTA plant</b>(Oxidation)</div>
     <div class="ps"><span>Mixing</span><i>›</i><span>Oxidation</span><i>›</i><span>Crystallization</span><i>›</i><span>Separation</span><i>›</i><span>Drying</span><i>›</i><span class="out">Crude TPA (CTA)</span></div>
+    <div class="pflow"></div>
     <div class="ins">Inputs: <span>PX, Cat.</span> into Mixing · <span>Air (O2)</span> into Oxidation</div>
    </div>
    <div class="pr">
     <div class="pn"><b>PTA plant</b>(Purification)</div>
     <div class="ps"><span>Slurry preparation</span><i>›</i><span>Hydrogenation</span><i>›</i><span>Crystallization</span><i>›</i><span>Separation</span><i>›</i><span>Drying</span><i>›</i><span class="out pta">Purified TPA (PTA)</span></div>
+    <div class="pflow"></div>
     <div class="ins">Inputs: <span>Water</span> into Slurry preparation · <span>Hydrogen</span> into Hydrogenation · Crude TPA (CTA) from the CTA plant</div>
    </div>
   </div>
@@ -820,24 +889,25 @@ tr.hl td{background:#FFF4D6;font-weight:700}
    </div>
    <div style="display:grid;gap:14px">
     <div class="card rv"><div class="hrow"><span class="bd a"><svg><use href="#cog"/></svg><svg class="ic"><use href="#i-sync"/></svg></span><h4>Rotating</h4></div>
-     <div><span class="chip a">Pump</span><span class="chip a">Compressor</span><span class="chip a">Separator</span><span class="chip a">Dryer</span><span class="chip a">Agitator</span><span class="chip a">Turbine</span><span class="chip a">Fan</span><span class="chip a">Blower</span></div></div>
+     <div class="eqg a"><figure class="eq"><img src="img/eq/pump.webp" alt="Photo of pump" loading="lazy"><figcaption>Pump</figcaption></figure><figure class="eq"><img src="img/eq/compressor.webp" alt="Photo of compressor" loading="lazy"><figcaption>Compressor</figcaption></figure><figure class="eq"><img src="img/eq/decanter.webp" alt="Photo of separator (decanter)" loading="lazy"><figcaption>Separator (Decanter)</figcaption></figure><figure class="eq"><img src="img/eq/rvf.webp" alt="Photo of rotary vacuum filter" loading="lazy"><figcaption>Rotary Vacuum Filter (RVF)</figcaption></figure><figure class="eq"><img src="img/eq/dryer.webp" alt="Photo of dryer" loading="lazy"><figcaption>Dryer</figcaption></figure><figure class="eq"><img src="img/eq/agitator.webp" alt="Photo of agitator" loading="lazy"><figcaption>Agitator</figcaption></figure><figure class="eq"><img src="img/eq/turbine.webp" alt="Photo of turbine" loading="lazy"><figcaption>Turbine</figcaption></figure><figure class="eq"><img src="img/eq/fan.webp" alt="Photo of fan" loading="lazy"><figcaption>Fan</figcaption></figure><figure class="eq"><img src="img/eq/blower.webp" alt="Photo of blower" loading="lazy"><figcaption>Blower</figcaption></figure></div></div>
     <div class="card tint rv"><div class="hrow"><span class="bd"><svg><use href="#cog"/></svg><svg class="ic"><use href="#i-factory"/></svg></span><h4>Static</h4></div>
-     <div><span class="chip">Pipeline</span><span class="chip">Gasket</span><span class="chip">Heat Exchanger</span><span class="chip">Valve</span><span class="chip">Pressure Vessel</span><span class="chip">Structure Platform</span><span class="chip">Storage Tank</span><span class="chip">Reactor</span><span class="chip">Filter</span><span class="chip">Strainer</span></div></div>
+     <div class="eqg"><figure class="eq"><img src="img/eq/pipeline.webp" alt="Photo of pipeline" loading="lazy"><figcaption>Pipeline</figcaption></figure><figure class="eq"><img src="img/eq/gasket.webp" alt="Photo of gasket" loading="lazy"><figcaption>Gasket</figcaption></figure><figure class="eq"><img src="img/eq/heat-exchanger.webp" alt="Photo of heat exchanger" loading="lazy"><figcaption>Heat Exchanger</figcaption></figure><figure class="eq"><img src="img/eq/valve.webp" alt="Photo of valve" loading="lazy"><figcaption>Valve</figcaption></figure><figure class="eq"><img src="img/eq/pressure-vessel.webp" alt="Photo of pressure vessel" loading="lazy"><figcaption>Pressure Vessel</figcaption></figure><figure class="eq"><img src="img/eq/platform.webp" alt="Photo of structure platform" loading="lazy"><figcaption>Structure Platform</figcaption></figure><figure class="eq"><img src="img/eq/storage-tank.webp" alt="Photo of storage tank" loading="lazy"><figcaption>Storage Tank</figcaption></figure><figure class="eq"><img src="img/eq/reactor.webp" alt="Photo of reactor" loading="lazy"><figcaption>Reactor</figcaption></figure><figure class="eq"><img src="img/eq/filter.webp" alt="Photo of filter" loading="lazy"><figcaption>Filter</figcaption></figure><figure class="eq"><img src="img/eq/strainer.webp" alt="Photo of strainer" loading="lazy"><figcaption>Strainer</figcaption></figure></div></div>
    </div>
   </div>
+ <p class="ecred">Rotating equipment images: OEC Basic Mechanical Equipment – Rotating (MCCI). Other photos: Wikimedia Commons. Agitator: Cjp24 (CC BY-SA 3.0) · Pipeline: Hermann Luyken (CC BY-SA 3.0) · Gasket: CEphoto, Uwe Aranas (CC BY-SA 3.0) · Heat exchanger: Harald the Bard (CC BY-SA 4.0) · Valve: Heather Smith (CC BY 3.0) · Pressure vessel: W.carter (CC0) · Platform: Jet Lowe, HAER (public domain) · Storage tank: Carl Young (CC BY-SA 4.0) · Reactor: PEO ACWA (CC BY 2.0) · Filter: Agne27 (CC BY-SA 3.0) · Strainer: SuSanA Secretariat (CC BY 2.0)</p>
  </article>
 
  <article class="sheet">
   <div class="sh"><div class="k">Basic knowledge</div><h3>Mechanical Officer Responsibility</h3></div>
-  <div class="g3" style="grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);align-items:center">
-   <div class="rv" style="position:relative;width:min(240px,70vw);aspect-ratio:1;margin:auto">
+  <div class="g3 resp" style="grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);align-items:center">
+   <div class="rv goal" style="position:relative;width:min(240px,70vw);aspect-ratio:1;margin:auto">
     <svg class="spin" style="position:absolute;inset:0;color:var(--navy)"><use href="#cog"/></svg>
     <div style="position:absolute;inset:22%;border-radius:50%;background:var(--navy);border:3px solid var(--amber);display:grid;place-items:center;text-align:center;color:#fff;padding:8px"><div><div class="lbl" style="color:var(--amber)">Main goal</div><b style="font-size:17px;line-height:1.2">Stable operation at optimum cost</b></div></div>
    </div>
    <div style="display:grid;gap:12px">
-    <div class="card rv"><div class="hrow"><span class="bd a"><svg><use href="#cog"/></svg><svg class="ic"><use href="#i-clip"/></svg></span><h4>Daily work flow</h4></div><p style="color:var(--mute)">Receive WO (MWR, PM, etc.)  ›  Check work request  ›  Check availability (manpower, spare parts, etc.)  ›  Work preparation (Permit, JSA, DWRT for project)  ›  Work execution  ›  Inspection  ›  Work acceptance</p></div>
-    <div class="card rv"><div class="hrow"><span class="bd"><svg><use href="#cog"/></svg><svg class="ic"><use href="#i-box"/></svg></span><h4>Spare part availability</h4></div><p style="color:var(--mute)">If ready: free to go.  If not ready: request to procurement  ›  make quotation  ›  make P/R  ›  check and approval</p></div>
-    <div class="card rv"><div class="hrow"><span class="bd b"><svg><use href="#cog"/></svg><svg class="ic"><use href="#i-shield"/></svg></span><h4>Other jobs</h4></div><p style="color:var(--mute)">Hatto Hiyari coordinator  ·  TFM (trouble report) and countermeasure  ·  Maintenance planning  ·  Safety meeting  ·  Safety observation</p></div>
+    <div class="card rv to"><div class="hrow"><span class="bd a"><svg><use href="#cog"/></svg><svg class="ic"><use href="#i-clip"/></svg></span><h4>Daily work flow</h4></div><p style="color:var(--mute)">Receive WO (MWR, PM, etc.)  ›  Check work request  ›  Check availability (manpower, spare parts, etc.)  ›  Work preparation (Permit, JSA, DWRT for project)  ›  Work execution  ›  Inspection  ›  Work acceptance</p></div>
+    <div class="card rv to"><div class="hrow"><span class="bd"><svg><use href="#cog"/></svg><svg class="ic"><use href="#i-box"/></svg></span><h4>Spare part availability</h4></div><p style="color:var(--mute)">If ready: free to go.  If not ready: request to procurement  ›  make quotation  ›  make P/R  ›  check and approval</p></div>
+    <div class="card rv to"><div class="hrow"><span class="bd b"><svg><use href="#cog"/></svg><svg class="ic"><use href="#i-shield"/></svg></span><h4>Other jobs</h4></div><p style="color:var(--mute)">Hatto Hiyari coordinator  ·  TFM (trouble report) and countermeasure  ·  Maintenance planning  ·  Safety meeting  ·  Safety observation</p></div>
    </div>
   </div>
  </article>
@@ -1147,7 +1217,7 @@ function place(){const hub=$('#hub');if(hub.classList.contains('narrow'))return;
  const fl=$('.fcol.fl').getBoundingClientRect(),fr=$('.fcol.fr').getBoundingClientRect(),t=$('#mTurb'),d=$('#mDryer'),a=$('#mAgit'),c=$('#mDec');
  t.style.top=(fl.bottom-sr.top+8)+'px';d.style.top=(fl.bottom-sr.top+12+t.offsetHeight)+'px';
  a.style.top=c.style.top=(fr.bottom-sr.top+10)+'px';c.style.right='18px';a.style.right=(30+c.offsetWidth)+'px'}
-function avoid(){const hub=$('#hub');if(hub.hidden)return;const ms=[...hub.querySelectorAll('.mach')].sort((x,y)=>(y.id==='mElem')-(x.id==='mElem'));ms.forEach(m=>m.style.visibility='');if(hub.classList.contains('narrow'))return;
+function avoid(){const hub=$('#hub');if(hub.hidden)return;const ms=[...hub.querySelectorAll('.mach')].sort((x,y)=>(y.id==='mElem'||y.id==='mConv')-(x.id==='mElem'||x.id==='mConv'));ms.forEach(m=>m.style.visibility='');if(hub.classList.contains('narrow'))return;
  const obs=[...hub.querySelectorAll('.fm,.gear,#ratio,#toClosing')].map(e=>e.getBoundingClientRect());hub.querySelectorAll('.lab>*').forEach(c=>{const rg=document.createRange();rg.selectNodeContents(c);obs.push(...rg.getClientRects())});const placed=[];
  const hit=(a,b)=>a.left<b.right+2&&a.right>b.left-2&&a.top<b.bottom+2&&a.bottom>b.top-2;
  ms.forEach(m=>{const r=m.getBoundingClientRect();if(obs.some(o=>hit(r,o))||placed.some(o=>hit(r,o)))m.style.visibility='hidden';else placed.push(r)})}
@@ -1251,10 +1321,27 @@ function render(idx,dir){
  $('#prev').disabled=idx===0;$('#next').style.visibility=idx>=SEC.length?'hidden':'visible';
  $('#next').setAttribute('aria-label',idx===SEC.length-1?'Closing':'Next section');
  if(idx>=SEC.length){b.classList.add('closingwrap')}
+ fitSheets();procAnim();b.querySelectorAll('img').forEach(im=>{if(!im.complete)im.addEventListener('load',fitSheets,{once:true})});
  io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{root:$('#sec'),threshold:.08});
  b.querySelectorAll('.sheet').forEach(x=>io.observe(x));
  drawChain();
 }
+function procAnim(){document.querySelectorAll('#body .proc').forEach(pc=>{const rows=pc.querySelectorAll('.pr');rows.forEach((r,ri)=>{const off=ri*4.3;
+  r.querySelectorAll('.ps span').forEach((x,i)=>{const d=(off+i*.7)+'s';x.style.animationDelay=d;x.style.setProperty('--d',d)});
+  r.querySelectorAll('.ps i').forEach((x,i)=>x.style.animationDelay=(off+i*.7+.35)+'s');
+  const ins=r.querySelectorAll('.ins span');ins.forEach((x,i)=>x.style.animationDelay=(off+i*.7)+'s')});
+ pc.querySelector('.plink')?.remove();if(rows.length<2)return;const o=rows[0].querySelector('.out'),f=rows[1].querySelector('.ps span');if(!o||!f)return;
+ const pos=el=>{let x=0,y=0,e=el;while(e&&e!==pc){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return {x,y,w:el.offsetWidth,h:el.offsetHeight}};
+ const a=pos(o),b=pos(f),r2=pos(rows[1]);if(a.y+a.h>=b.y)return;
+ const x1=a.x+a.w/2,y1=a.y+a.h,x2=b.x+b.w/2,y2=b.y,ym=r2.y-9;
+ pc.insertAdjacentHTML('beforeend',`<svg class="plink" width="${pc.offsetWidth}" height="${pc.offsetHeight}"><path d="M${x1} ${y1+2}V${ym-8}Q${x1} ${ym} ${x1-8} ${ym}H${x2+8}Q${x2} ${ym} ${x2} ${ym+8}V${y2-4}"/><path d="M${x2-5} ${y2-10}L${x2} ${y2-3}L${x2+5} ${y2-10}" style="stroke-dasharray:none;animation:none"/><circle cx="${x1}" cy="${y1+3}" r="3.5"/><text x="${x1+8}" y="${(y1+ym)/2+8}">Crude TPA (CTA)</text></svg>`)})}
+function fitSheets(){const b=$('#body'),sh=[...b.querySelectorAll('.sheet')];
+ if(innerWidth<700){b.classList.remove('fit');sh.forEach(x=>{x.style.zoom='';x.style.width=''});return}
+ b.classList.add('fit');const cs=getComputedStyle(b),cw=b.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+ const W0=Math.min(1240,cw),Zb=Math.min(innerWidth>=1850?1.36:innerWidth>=1600?1.25:innerWidth>=1440?1.12:1,cw/W0);
+ const avail=innerHeight-$('.shead').offsetHeight-28;
+ const hh=$('.shead').offsetHeight;sh.forEach(x=>{x.style.scrollMarginTop=(hh+8)+'px';x.style.zoom=1;x.style.width=W0+'px';const h=x.offsetHeight;x.style.zoom=Math.max(.5,Math.min(Zb,avail/h)).toFixed(3)})}
+addEventListener('resize',()=>{if(!$('#sec').hidden){fitSheets();procAnim()}});
 function go(d){const n=cur+d;if(n<0||n>=ALL.length||hoisting)return;const b=$('#body');
  if(RED){render(n);$('#sec').scrollTop=0;setHash(ALL[n].id);return}
  runChain(d);hoisting=true;const sec=$('#sec'),H=innerHeight,s0=sec.scrollTop;b.classList.add('hoist');
