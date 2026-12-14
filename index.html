@@ -1315,7 +1315,7 @@ function render(idx,dir){
  const wrap=document.createElement('div');wrap.appendChild(t);fill(wrap);
  const n=wrap.querySelectorAll('.sheet').length;
  wrap.querySelectorAll('.sheet').forEach(sh=>sh.insertAdjacentHTML('afterbegin','<div class="slogo"><img src="img/mcci.webp" alt="MCCI logo"><i></i><img src="img/maganghub.webp" alt="Maganghub logo"></div>'));
- wrap.querySelectorAll('.sheet').forEach((sh,i)=>sh.insertAdjacentHTML('beforeend',`<div class="tb"><span><b>${esc(s.t)}</b></span><span>Sheet ${i+1} / ${n}</span><span>Aa Shendi Yusuf · Mechanical Intern</span><span>MCCI · Maintenance Division</span></div>`));
+ wrap.querySelectorAll('.sheet').forEach((sh,i)=>sh.insertAdjacentHTML('beforeend',`<div class="tb"><span><b>${esc(s.t)}</b></span><span>Sheet ${i+1} / ${n}</span><span>Aa Shendi Yusuf · Mechanical Intern</span><span>MCCI · Maintenance Division · Mechanical Section</span></div>`));
  const head=idx<SEC.length?`<div class="secintro">${bd(s.ic,s.hr?'a':'')}<p>${esc(s.sub)}</p></div>`:'';
  b.innerHTML=head+wrap.innerHTML;
  $('#stitle').innerHTML=idx<SEC.length?`${esc(s.t)} <small>Section ${idx+1} of 7</small>`:'Closing';
